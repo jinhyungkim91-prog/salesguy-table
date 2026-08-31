@@ -743,6 +743,12 @@ export default function App() {
   const [lunchSearch, setLunchSearch] = useState("");
   const [cheapOnly, setCheapOnly]     = useState(false);
   const [lunchFavOnly, setLunchFavOnly] = useState(false);
+  const [lunchFavTick, setLunchFavTick] = useState(0);
+  const [menuPlaces, setMenuPlaces] = useState([]);
+  const [menuLoading, setMenuLoading] = useState(false);
+  const [menuSearched, setMenuSearched] = useState(false);
+  const [menuError, setMenuError] = useState("");
+  const [usedMenuName, setUsedMenuName] = useState("");
   const [randomPick, setRandomPick]   = useState(null);
   // 주변 위치
   const [userLocation, setUserLocation] = useState(null); // {lat, lng, dong, gu}
@@ -820,9 +826,16 @@ export default function App() {
 
     setMoreLoading(true);
     const page = kakaoNextPageRef.current;
-    const places = await fetchPage(page);
-    setKakaoPlaces(prev => [...prev, ...places]);
-    const hasMore = places.length === 15;
+    const newPlaces = await fetchPage(page);
+    setKakaoAllPlaces(prev => {
+      const ids = new Set(prev.map(p => p.id));
+      return [...prev, ...newPlaces.filter(p => !ids.has(p.id))];
+    });
+    setKakaoPlaces(prev => {
+      const ids = new Set(prev.map(p => p.id));
+      return [...prev, ...newPlaces.filter(p => !ids.has(p.id))];
+    });
+    const hasMore = newPlaces.length === 15;
     setKakaoHasMore(hasMore);
     if (hasMore) kakaoNextPageRef.current = page + 1;
     setMoreLoading(false);
@@ -864,6 +877,75 @@ export default function App() {
   const handleReshuffle = () => {
     if (kakaoAllPlaces.length === 0) return;
     setKakaoPlaces(distributePlaces(kakaoAllPlaces, nearbyRadius, NEARBY_DISPLAY_LIMIT));
+  };
+
+  const searchMenuNearby = async (lat, lng, menuName) => {
+    setMenuLoading(true);
+    setMenuSearched(false);
+    setMenuPlaces([]);
+    setMenuError("");
+    setUsedMenuName(menuName);
+    const searchOne = async (name) => {
+      try {
+        const params = new URLSearchParams({
+          query: name, category_group_code: "FD6",
+          x: String(lng), y: String(lat),
+          radius: "1000", sort: "distance", size: "5",
+        });
+        const res = await fetch(
+          `https://dapi.kakao.com/v2/local/search/keyword.json?${params}`,
+          { headers: { Authorization: `KakaoAK ${process.env.REACT_APP_KAKAO_KEY}` } }
+        );
+        const data = await res.json();
+        return data.documents || [];
+      } catch { return []; }
+    };
+    let places = await searchOne(menuName);
+    if (places.length === 0) {
+      const alts = MENU_ALTERNATIVES[menuName] || [];
+      for (const alt of alts) {
+        const altPlaces = await searchOne(alt);
+        if (altPlaces.length > 0) {
+          places = altPlaces;
+          setUsedMenuName(alt);
+          break;
+        }
+      }
+    }
+    setMenuPlaces(places);
+    setMenuSearched(true);
+    setMenuLoading(false);
+  };
+
+  const handleMenuNearby = () => {
+    setMenuError("");
+    if (userLocation?.lat) {
+      searchMenuNearby(userLocation.lat, userLocation.lng, todayMenu.name);
+      return;
+    }
+    if (!navigator.geolocation) {
+      setMenuError("위치 서비스를 지원하지 않는 브라우저입니다.");
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude: lat, longitude: lng } = pos.coords;
+        setLocating(false);
+        setUserLocation({ lat, lng, dong: "", gu: "" });
+        fetch(`https://dapi.kakao.com/v2/local/geo/coord2address.json?x=${lng}&y=${lat}`, {
+          headers: { Authorization: `KakaoAK ${process.env.REACT_APP_KAKAO_KEY}` }
+        }).then(r => r.json()).then(data => {
+          if (data.documents?.[0]) {
+            const addr = data.documents[0].address;
+            setUserLocation(prev => prev ? { ...prev, dong: addr.region_3depth_name || "", gu: addr.region_2depth_name || "" } : null);
+          }
+        }).catch(() => {});
+        searchMenuNearby(lat, lng, todayMenu.name);
+      },
+      () => { setLocating(false); setMenuError("위치 권한을 허용해주세요."); },
+      { timeout: 8000, maximumAge: 60000 }
+    );
   };
 
   const handleNearby = () => {
@@ -958,6 +1040,50 @@ export default function App() {
     }
     return (b.score || 0) - (a.score || 0);
   });
+
+  const MENU_ALTERNATIVES = {
+    "설렁탕": ["곰탕","순대국","갈비탕","해장국","국밥"],
+    "갈비탕": ["설렁탕","곰탕","순대국","해장국"],
+    "순대국밥": ["국밥","설렁탕","해장국","곰탕","돼지국밥"],
+    "해장국": ["국밥","설렁탕","순대국","곰탕","감자탕"],
+    "육개장": ["갈비탕","설렁탕","해장국","순대국"],
+    "냉면": ["막국수","비빔냉면","칼국수","국수"],
+    "막국수": ["냉면","국수","칼국수"],
+    "칼국수": ["수제비","국수","냉면","만두"],
+    "쌀국수": ["라멘","라면","우동"],
+    "라멘": ["쌀국수","우동","라면","짬뽕"],
+    "마라탕": ["마라샹궈","마라","중국음식"],
+    "삼계탕": ["백숙","닭곰탕","닭한마리"],
+    "돈가스": ["돈까스","돈카츠","커틀렛","일식"],
+    "초밥": ["스시","회전초밥","일식"],
+    "짬뽕": ["짜장면","우동","라멘","중국음식"],
+    "짜장면": ["짬뽕","중국음식","볶음밥"],
+    "쭈꾸미볶음": ["오징어볶음","낙지볶음","제육볶음"],
+    "샐러드": ["포케","건강식","비건"],
+    "버거": ["햄버거","빅맥","샌드위치"],
+    "제육볶음": ["오징어볶음","낙지볶음","볶음밥","한식"],
+    "된장찌개": ["청국장","순두부찌개","찌개","한식"],
+    "김치찌개": ["부대찌개","된장찌개","순두부찌개"],
+    "비빔밥": ["돌솥비빔밥","한식","덮밥"],
+    "부대찌개": ["김치찌개","된장찌개","찌개"],
+  };
+  const TODAY_MENUS = [
+    { name: "순대국밥", emoji: "🥣" }, { name: "제육볶음", emoji: "🍖" },
+    { name: "된장찌개", emoji: "🍲" }, { name: "김치찌개", emoji: "🍲" },
+    { name: "비빔밥", emoji: "🍚" }, { name: "냉면", emoji: "🍜" },
+    { name: "칼국수", emoji: "🍜" }, { name: "설렁탕", emoji: "🥣" },
+    { name: "돈가스", emoji: "🍱" }, { name: "쌀국수", emoji: "🍜" },
+    { name: "부대찌개", emoji: "🫕" }, { name: "라멘", emoji: "🍜" },
+    { name: "초밥", emoji: "🍣" }, { name: "갈비탕", emoji: "🍲" },
+    { name: "마라탕", emoji: "🌶️" }, { name: "짬뽕", emoji: "🍜" },
+    { name: "짜장면", emoji: "🍜" }, { name: "해장국", emoji: "🥣" },
+    { name: "막국수", emoji: "🍜" }, { name: "삼계탕", emoji: "🍲" },
+    { name: "육개장", emoji: "🍲" }, { name: "쭈꾸미볶음", emoji: "🦑" },
+    { name: "샐러드", emoji: "🥗" }, { name: "버거", emoji: "🍔" },
+  ];
+  const d = new Date();
+  const todayMenuSeed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  const todayMenu = TODAY_MENUS[todayMenuSeed % TODAY_MENUS.length];
 
   const lunchFiltered = nearbyMode ? [] : lunchDB.filter(r => {
     if (lunchFavOnly && !getLunchFavorites().includes(r.id)) return false;
@@ -1224,6 +1350,49 @@ export default function App() {
                   ✕
                 </button>
               </div>
+            </div>
+          )}
+
+          {/* 오늘의 픽 */}
+          {!nearbyMode && !lunchSearch && lunchGenre === "전체" && !lunchFavOnly && (
+            <div style={{margin:"8px 14px 0",padding:"14px",background:"#FFFBF2",borderRadius:12,border:"1.5px solid #C8A96E"}}>
+              <div style={{fontSize:11,fontWeight:800,color:"#7A5C1E",marginBottom:8,letterSpacing:0.5}}>✨ 오늘의 픽</div>
+              <div style={{display:"flex",alignItems:"center",gap:12}}>
+                <div style={{fontSize:32,flexShrink:0}}>{todayMenu.emoji}</div>
+                <div>
+                  <div style={{fontSize:16,fontWeight:800,color:"#2D2416"}}>오늘은 {todayMenu.name} 어때요?</div>
+                  <div style={{fontSize:12,color:"#8A7A6A",marginTop:3}}>주변 식당을 바로 찾아드려요</div>
+                </div>
+              </div>
+              <button onClick={handleMenuNearby} disabled={locating || menuLoading}
+                style={{width:"100%",marginTop:12,padding:"10px 0",borderRadius:8,border:"none",background:"#C8A96E",color:"#2D2416",fontSize:13,fontWeight:800,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
+                {locating ? "⏳ 위치 확인 중..." : menuLoading ? `🔍 주변 ${todayMenu.name} 찾는 중...` : `📍 주변 ${todayMenu.name} 찾기`}
+              </button>
+              {menuError && (
+                <div style={{marginTop:10,fontSize:12,color:"#CC4444",textAlign:"center"}}>⚠️ {menuError}</div>
+              )}
+              {menuSearched && !menuLoading && menuPlaces.length === 0 && !menuError && (
+                <div style={{marginTop:10,fontSize:12,color:"#8A7A6A",textAlign:"center"}}>1km 이내에 {todayMenu.name}도, 대체 메뉴도 없어요 😅</div>
+              )}
+              {menuPlaces.length > 0 && usedMenuName !== todayMenu.name && (
+                <div style={{marginTop:10,fontSize:12,color:"#7A5C1E",textAlign:"center"}}>
+                  주변에 {todayMenu.name}이 없어요. 대신 <strong>{usedMenuName}</strong> 어때요?
+                </div>
+              )}
+              {menuPlaces.length > 0 && menuPlaces.map(p => {
+                const walkMin = Math.ceil(Number(p.distance) / 67);
+                return (
+                  <div key={p.id} style={{marginTop:10,paddingTop:10,borderTop:"1px solid #EDE8E0"}}>
+                    <div style={{fontSize:14,fontWeight:700,color:"#2D2416"}}>{p.place_name}</div>
+                    <div style={{fontSize:12,color:"#8A7A6A",marginTop:2}}>{p.category_name.split(" > ").slice(1).join(" > ")}</div>
+                    <div style={{fontSize:12,color:"#00875A",marginTop:2}}>📍 {p.distance}m · 도보 {walkMin}분</div>
+                    <button onClick={() => openNaverSearch(p.place_name, p.road_address_name || p.address_name, null)}
+                      style={{marginTop:6,padding:"5px 12px",borderRadius:6,border:"1.5px solid #03C75A",background:"#03C75A",color:"white",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
+                      🔍 네이버 검색
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           )}
 
