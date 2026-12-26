@@ -6,21 +6,31 @@ function openYoutubeShorts(name) {
   window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(clean) + "&sp=EgIYAQ", "_blank");
 }
 
-function openNaverSearch(name, area, mapQuery) {
+function openCatchTable(name, mapQuery) {
   let query;
   if (mapQuery) {
     query = mapQuery;
+  } else if (/^[A-Za-z]/.test(name)) {
+    const korean = name.match(/\(([^)]*[가-힣][^)]*)\)/);
+    query = korean ? korean[1].trim() : name.trim();
   } else {
-    let clean;
-    if (/^[A-Za-z]/.test(name)) {
-      const korean = name.match(/\(([^)]*[가-힣][^)]*)\)/);
-      clean = korean ? korean[1].trim() : name.trim();
-    } else {
-      clean = name.replace(/\s*\(.*?\)/g, "").trim();
-    }
-    query = clean;
+    query = name.replace(/\s*\(.*?\)/g, "").trim();
   }
-  window.open("https://search.naver.com/search.naver?query=" + encodeURIComponent(query), "_blank");
+  const q = encodeURIComponent(query);
+  window.open(`https://app.catchtable.co.kr/ct/map/search-map?showTabs=true&bottomSheetHeightType=PARTIAL_MAP&serviceType=INTEGRATION&keyword=${q}&keywordSearch=${q}&isInitSearch=1`, "_blank");
+}
+
+function openKakaoMapSearch(name, mapQuery) {
+  let query;
+  if (mapQuery) {
+    query = mapQuery;
+  } else if (/^[A-Za-z]/.test(name)) {
+    const korean = name.match(/\(([^)]*[가-힣][^)]*)\)/);
+    query = korean ? korean[1].trim() : name.trim();
+  } else {
+    query = name.replace(/\s*\(.*?\)/g, "").trim();
+  }
+  window.open("https://map.kakao.com/link/search/" + encodeURIComponent(query), "_blank");
 }
 
 function cleanPublicName(name) {
@@ -29,12 +39,6 @@ function cleanPublicName(name) {
     .replace(/^유한회사\s+/,'').replace(/\s+유한회사$/,'').replace(/\(유\)/g,'')
     .replace(/^합자회사\s+/,'').replace(/\s+합자회사$/,'')
     .trim();
-}
-
-function openNaverMap(name, address) {
-  // 공공DB: 네이버 지도에서 식당명+주소로 검색 (지도 표시명과 매칭 정확도 향상)
-  const query = address ? name + " " + address : name;
-  window.open("https://map.naver.com/v5/search/" + encodeURIComponent(query), "_blank");
 }
 
 function getFavorites() {
@@ -537,17 +541,13 @@ function DetailModal({ r, type, onClose }) {
           <div className="modal-note" style={{fontSize:11,color:"#8A7A6A"}}>{r.address}</div>
           <div className="modal-actions">
             <div style={{display:"flex",gap:8,width:"100%",marginBottom:8}}>
-              <button className="btn-kakao" style={{flex:1}} onClick={()=>openNaverMap(cleanName, null)}>
-                🗺️ 네이버지도
+              <button className="btn-kakao" style={{flex:1}} onClick={()=>openKakaoMapSearch(cleanName, null)}>
+                🗺️ 카카오맵
               </button>
               <button className="btn-youtube" style={{flex:1}} onClick={()=>openYoutubeShorts(cleanName)}>
                 ▶ 유튜브 쇼츠
               </button>
             </div>
-            <button className="btn-save" style={{width:"100%",background:"#FEE500",color:"#3C1E1E",border:"none"}}
-              onClick={()=>window.open("https://map.kakao.com/link/search/"+encodeURIComponent(cleanName),"_blank")}>
-              🗺️ 카카오맵에서 보기
-            </button>
           </div>
         </div>
       </div>
@@ -583,8 +583,8 @@ function DetailModal({ r, type, onClose }) {
           {r.phone && <div className="modal-note" style={{textAlign:"center",fontSize:12}}>📞 {r.phone}</div>}
           <div className="modal-actions">
             <div style={{display:"flex",gap:8,width:"100%",marginBottom:8}}>
-              <button className="btn-kakao" style={{flex:1}} onClick={()=>openNaverSearch(r.place_name, null, null)}>
-                🟢 네이버
+              <button className="btn-kakao" style={{flex:1}} onClick={()=>openKakaoMapSearch(r.place_name, null)}>
+                🗺️ 카카오맵
               </button>
               <button className="btn-youtube" style={{flex:1}} onClick={()=>openYoutubeShorts(r.place_name)}>
                 ▶ 유튜브 쇼츠
@@ -633,11 +633,11 @@ function DetailModal({ r, type, onClose }) {
         <div className="modal-actions">
           <div style={{display:"flex",gap:8,width:"100%",marginBottom:8}}>
             <button className="btn-kakao" style={{flex:1}} onClick={()=>
-              type==="golf"
-                ? openNaverSearch(r.name, null, r.mapQuery||null)
-                : openNaverSearch(r.name, r.area||null, r.mapQuery)
+              type==="biz"
+                ? openCatchTable(r.name, r.mapQuery||null)
+                : openKakaoMapSearch(r.name, r.mapQuery||null)
             }>
-              {type==="golf" ? "🗺️ 네이버지도" : "🟢 네이버"}
+              {type==="biz" ? "🍽️ 캐치테이블" : "🗺️ 카카오맵"}
             </button>
             <button className="btn-youtube" style={{flex:1}} onClick={()=>openYoutubeShorts(r.mapQuery||r.name)}>
               ▶ 유튜브 쇼츠
@@ -1341,9 +1341,9 @@ export default function App() {
                   style={{flex:1,padding:"7px 0",borderRadius:8,border:"1.5px solid #E8A020",background:"#E8A020",color:"white",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
                   🔄 다시 뽑기
                 </button>
-                <button onClick={() => openNaverSearch(randomPick.place_name, '', null)}
-                  style={{flex:1,padding:"7px 0",borderRadius:8,border:"1.5px solid #03C75A",background:"#03C75A",color:"white",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
-                  🔍 네이버 검색
+                <button onClick={() => openKakaoMapSearch(randomPick.place_name, null)}
+                  style={{flex:1,padding:"7px 0",borderRadius:8,border:"1.5px solid #FEE500",background:"#FEE500",color:"#3C1E1E",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
+                  🗺️ 카카오맵
                 </button>
                 <button onClick={() => setRandomPick(null)}
                   style={{padding:"7px 12px",borderRadius:8,border:"1.5px solid #EDE8E0",background:"white",color:"#8A7A6A",fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
@@ -1386,9 +1386,9 @@ export default function App() {
                     <div style={{fontSize:14,fontWeight:700,color:"#2D2416"}}>{p.place_name}</div>
                     <div style={{fontSize:12,color:"#8A7A6A",marginTop:2}}>{p.category_name.split(" > ").slice(1).join(" > ")}</div>
                     <div style={{fontSize:12,color:"#00875A",marginTop:2}}>📍 {p.distance}m · 도보 {walkMin}분</div>
-                    <button onClick={() => openNaverSearch(p.place_name, p.road_address_name || p.address_name, null)}
-                      style={{marginTop:6,padding:"5px 12px",borderRadius:6,border:"1.5px solid #03C75A",background:"#03C75A",color:"white",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
-                      🔍 네이버 검색
+                    <button onClick={() => openKakaoMapSearch(p.place_name, null)}
+                      style={{marginTop:6,padding:"5px 12px",borderRadius:6,border:"1.5px solid #FEE500",background:"#FEE500",color:"#3C1E1E",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Noto Sans KR',sans-serif"}}>
+                      🗺️ 카카오맵
                     </button>
                   </div>
                 );
