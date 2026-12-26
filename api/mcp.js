@@ -1,0 +1,121 @@
+// Vercel 서버리스 함수: 비즈니스 식당 검색 MCP 서버 (Streamable HTTP, 상태 없음, 읽기 전용)
+const restaurants = require('../public/data/restaurants.json');
+
+const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
+const MAX_RESULTS = 5;
+const APP_URL = 'https://salesguy-table.vercel.app';
+
+const GENRES = {
+  '고기구이': ['고기구이', '고기', '한우', '갈비', '양갈비', '양고기', '양대창'],
+  '한식': ['한식', '한정식', '퓨전한식', '냉면'],
+  '중식': ['중식'],
+  '일식': ['일식', '스시', '가이세키', '이자카야', '오마카세'],
+  '해산물': ['해산물', '생선회', '대게', '장어'],
+  '양식': ['양식', '이탈리아', '프랑스', '스테이크'],
+};
+const AREAS = ['강남·삼성', '청담·신사', '서초·반포', '광화문·도심', '여의도', '마포·홍대', '용산·이태원', '잠실·성수', '강서'];
+
+const TOOL = {
+  name: 'search_business_restaurants',
+  title: '비즈니스 식당 검색',
+  description: '서울의 접대·업무 식사용 룸 식당을 검색합니다. 세일즈가이의 식탁이 직접 정리한 목록이며, 비즈점수가 높은 순으로 최대 5곳을 돌려줍니다.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      area: { type: 'string', enum: AREAS, description: '권역' },
+      genre: { type: 'string', enum: Object.keys(GENRES), description: '음식 종류' },
+      keyword: { type: 'string', maxLength: 30, description: '식당명, 동네, 역 이름 등 (예: 역삼, 선릉역, 한옥)' },
+      private_room_only: { type: 'boolean', description: '전석 프라이빗 룸만' },
+      corkage_free: { type: 'boolean', description: '콜키지 무료 혜택이 있는 곳만' },
+    },
+    additionalProperties: false,
+  },
+  annotations: { readOnlyHint: true, openWorldHint: false },
+};
+
+function catchTableUrl(r) {
+  const q = encodeURIComponent(r.mapQuery || r.name.replace(/\s*\(.*?\)/g, '').trim());
+  return `https://app.catchtable.co.kr/ct/map/search-map?showTabs=true&bottomSheetHeightType=PARTIAL_MAP&serviceType=INTEGRATION&keyword=${q}&keywordSearch=${q}&isInitSearch=1`;
+}
+
+function search(args = {}) {
+  const { area, genre, private_room_only: privateOnly, corkage_free: corkageFree } = args;
+  const tokens = String(args.keyword || '').slice(0, 30).toLowerCase().split(/\s+/).filter(Boolean);
+  const matched = restaurants.filter(r => {
+    if (area && r.area !== area) return false;
+    if (genre && !(GENRES[genre] || []).some(k => r.genre.includes(k))) return false;
+    if (privateOnly && r.room_type !== '전석룸') return false;
+    if (corkageFree && !r.corkage) return false;
+    const text = [r.name, r.area, r.district, r.region, r.genre, r.note, ...(r.story || [])].join(' ').toLowerCase();
+    return tokens.every(t => text.includes(t));
+  });
+  const results = matched
+    .sort((a, b) => (b.score || 0) - (a.score || 0))
+    .slice(0, MAX_RESULTS)
+    .map(r => ({
+      name: r.name,
+      area: r.area,
+      district: r.district,
+      genre: r.genre,
+      room: r.room_type,
+      bizScore: r.score,
+      award: r.award || undefined,
+      corkage: r.corkage || undefined,
+      note: r.note,
+      catchTableUrl: catchTableUrl(r),
+    }));
+  return {
+    totalMatched: matched.length,
+    results,
+    source: `세일즈가이의 식탁 ${APP_URL}`,
+    notice: '룸·콜키지 조건은 바뀔 수 있으니 예약 전에 식당에 확인하세요.',
+  };
+}
+
+function handleMessage(msg) {
+  const { id, method, params } = msg || {};
+  if (!msg || msg.jsonrpc !== '2.0' || typeof method !== 'string') {
+    return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } };
+  }
+  if (id === undefined) return null; // 알림에는 응답하지 않음
+  const ok = result => ({ jsonrpc: '2.0', id, result });
+  const fail = (code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
+
+  if (method === 'initialize') {
+    const asked = params && params.protocolVersion;
+    return ok({
+      protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
+      capabilities: { tools: {} },
+      serverInfo: { name: 'salesguy-table', title: '세일즈가이의 식탁', version: '1.0.0' },
+    });
+  }
+  if (method === 'ping') return ok({});
+  if (method === 'tools/list') return ok({ tools: [TOOL] });
+  if (method === 'tools/call') {
+    if (!params || params.name !== TOOL.name) return fail(-32602, 'Unknown tool');
+    const data = search(params.arguments || {});
+    return ok({ content: [{ type: 'text', text: JSON.stringify(data) }] });
+  }
+  return fail(-32601, 'Method not found');
+}
+
+module.exports = function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'MCP 클라이언트에서 POST로 호출하세요' });
+
+  let body;
+  try {
+    body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body; // 잘못된 JSON이면 req.body 접근 시 예외
+  } catch {
+    return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
+  }
+  if (Array.isArray(body) && (body.length === 0 || body.length > 10)) {
+    return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid batch' } });
+  }
+  const replies = (Array.isArray(body) ? body : [body]).map(handleMessage).filter(Boolean);
+  if (replies.length === 0) return res.status(202).end();
+  return res.status(200).json(Array.isArray(body) ? replies : replies[0]);
+};
