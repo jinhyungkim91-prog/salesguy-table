@@ -662,6 +662,30 @@ function distributePlaces(places, radius, limit = places.length) {
 // ━━━━━━━━━━━━━━━━━━━━━━━━
 // 메인 앱
 // ━━━━━━━━━━━━━━━━━━━━━━━━
+const AGENT_PROMPT = 'https://salesguy-table.vercel.app/api/mcp 에 연결해서 접대·회식 식당 찾아줘';
+
+function AgentGuide() {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(AGENT_PROMPT).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {});
+  };
+  return (
+    <details style={{margin:"24px 16px",fontSize:"13px",color:"#A0896A",lineHeight:1.7}}>
+      <summary style={{cursor:"pointer",fontWeight:600}}>🤖 AI 에이전트에서 쓰기</summary>
+      <p style={{margin:"10px 0"}}>피클 같은 AI 에이전트의 대화창에 아래 문장을 붙여 넣어 보세요. 지원 여부는 서비스마다 달라요.</p>
+      <div style={{padding:"10px 12px",border:"1px dashed currentColor",borderRadius:8,wordBreak:"break-all",userSelect:"all"}}>{AGENT_PROMPT}</div>
+      <button type="button" onClick={copy} style={{marginTop:8,padding:"8px 14px",borderRadius:8,border:"1px solid currentColor",background:"transparent",color:"inherit",cursor:"pointer"}}>
+        {copied ? "✅ 복사했어요" : "📋 문장 복사"}
+      </button>
+      <p style={{marginTop:8,fontSize:"11px"}}>에이전트의 검색 조건은 기록돼요. <a href="/privacy.html" style={{color:"inherit"}}>개인정보처리방침</a></p>
+    </details>
+  );
+}
+
 export default function App() {
 
   // 데이터 상태
@@ -1532,6 +1556,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <AgentGuide />
 
       <DetailModal r={selected} type={selType} onClose={()=>setSelected(null)} />
       {showScoreInfo && <ScoreInfoModal onClose={() => setShowScoreInfo(false)} />}
