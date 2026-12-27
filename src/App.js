@@ -597,7 +597,15 @@ function DetailModal({ r, type, onClose }) {
             <div className="modal-val score-hi">{type==="biz"?r.score+"점":type==="golf"?"🚗 "+r.distance:r.price}</div>
           </div>
         </div>
-        {type==="biz" && null}
+        {type==="biz" && r.info_checked && (
+          <div className="modal-note">
+            {r.price_info && <div>💰 {r.price_info}</div>}
+            {r.room_info && <div>🚪 {r.room_info}</div>}
+            {r.address && <div>📍 {r.address}</div>}
+            {r.phone && <div>📞 <a href={`tel:${r.phone}`} style={{color:"inherit"}}>{r.phone}</a></div>}
+            <div style={{fontSize:"11px",opacity:0.6}}>{r.info_checked} 확인 · 바뀔 수 있어요</div>
+          </div>
+        )}
         {type==="lunch" && <div className="modal-room"><span className={r.solo==="✅ 혼밥"?"tag tag-room":"tag tag-maybe"}>{r.solo}</span></div>}
         {type==="golf" && <div className="modal-room"><span className={r.room&&r.room.includes("✅")?"tag tag-room":"tag tag-maybe"}>{r.room&&r.room.includes("✅")?"✅ 룸 있음":"단체가능"}</span></div>}
         <div className="modal-note">{type==="biz"?r.note:type==="golf"?r.tip:r.tip}</div>
@@ -666,7 +674,7 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/data/restaurants.json?v=20260522').then(r => r.json()),
+      fetch('/data/restaurants.json?v=20261227').then(r => r.json()),
       fetch('/data/lunch.json?v=20260515h').then(r => r.json()),
       fetch('/data/golf.json?v=20261227').then(r => r.json()),
     ]).then(([rest, lunch, golf]) => {

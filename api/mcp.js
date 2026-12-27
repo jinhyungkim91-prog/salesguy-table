@@ -84,6 +84,11 @@ function search(args = {}) {
       award: r.award || undefined,
       corkage: r.corkage || undefined,
       note: r.note,
+      address: r.address,
+      phone: r.phone,
+      priceInfo: r.price_info,
+      roomInfo: r.room_info,
+      infoCheckedAt: r.info_checked,
       catchTableUrl: catchTableUrl(r),
     }));
   return {
