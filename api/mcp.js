@@ -99,7 +99,11 @@ function handleMessage(msg) {
   return fail(-32601, 'Method not found');
 }
 
-module.exports = function handler(req, res) {
+module.exports = handler;
+module.exports.GENRES = GENRES;
+module.exports.catchTableUrl = catchTableUrl;
+
+function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id');
@@ -118,4 +122,4 @@ module.exports = function handler(req, res) {
   const replies = (Array.isArray(body) ? body : [body]).map(handleMessage).filter(Boolean);
   if (replies.length === 0) return res.status(202).end();
   return res.status(200).json(Array.isArray(body) ? replies : replies[0]);
-};
+}

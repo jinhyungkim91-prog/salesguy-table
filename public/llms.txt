@@ -1,0 +1,13 @@
+# 세일즈가이의 식탁
+
+> 서울의 접대·업무 식사·상견례용 룸 식당을 직접 정리한 서비스. 직장인 점심과 골프장 주변 맛집도 제공합니다.
+
+## 접대 식당
+- [지역·장르별 목록](https://salesguy-table.vercel.app/dining/): 권역과 음식 종류별, 비즈점수 순
+
+## 에이전트 연동
+- MCP 서버 (Streamable HTTP, 인증 없음, 읽기 전용): https://salesguy-table.vercel.app/api/mcp
+- 도구: search_business_restaurants (권역, 장르, 키워드, 전석룸, 콜키지 프리)
+
+## 참고
+- 룸·콜키지 조건은 바뀔 수 있으니 예약 전에 식당에 확인하세요.

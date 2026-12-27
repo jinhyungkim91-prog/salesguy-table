@@ -17,6 +17,7 @@
     "start": "react-scripts start",
     "prebuild": "node scripts/apply_awards_stories.js && node scripts/calc_biz_score.js && node scripts/normalize_scores.js",
     "build": "cross-env CI=false react-scripts build",
+    "postbuild": "node scripts/generate_seo_pages.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "score": "node scripts/apply_awards_stories.js && node scripts/calc_biz_score.js && node scripts/normalize_scores.js"
