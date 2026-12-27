@@ -1,6 +1,7 @@
 // Vercel 서버리스 함수: 비즈니스 식당 검색 MCP 서버 (Streamable HTTP, 상태 없음, 읽기 전용)
 const restaurants = require('../public/data/restaurants.json');
 const { rateLimited, logUsage } = require('../lib/usage.js');
+const { searchGolf } = require('../lib/golf.js');
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_RESULTS = 5;
@@ -32,6 +33,26 @@ const TOOL = {
     additionalProperties: false,
   },
   annotations: { readOnlyHint: true, openWorldHint: false },
+};
+
+const GOLF_TOOL = {
+  name: 'search_golf_restaurants',
+  title: '골프장 주변 식당 검색',
+  description: '골프 라운딩 후 식사할 골프장 주변 식당을 검색합니다(경기 등 국내 골프장). golf_course 또는 region 중 하나는 필요합니다. 운영자가 직접 방문한 곳, 평점, 이동 시간 순으로 최대 5곳을 돌려줍니다.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      golf_course: { type: 'string', maxLength: 30, description: '골프장 이름 (예: 베어크리크, 안성 베네스트)' },
+      region: { type: 'string', maxLength: 20, description: '골프장 지역 (예: 포천, 용인, 여주)' },
+      keyword: { type: 'string', maxLength: 30, description: '음식이나 식당명 (예: 한우, 매운탕)' },
+    },
+    additionalProperties: false,
+  },
+  annotations: { readOnlyHint: true, openWorldHint: false },
+};
+const SEARCHES = {
+  [TOOL.name]: { event: 'search', run: args => search(args) },
+  [GOLF_TOOL.name]: { event: 'search_golf', run: args => searchGolf(args) },
 };
 
 function catchTableUrl(r) {
@@ -91,10 +112,10 @@ function handleMessage(msg) {
     });
   }
   if (method === 'ping') return ok({});
-  if (method === 'tools/list') return ok({ tools: [TOOL] });
+  if (method === 'tools/list') return ok({ tools: [TOOL, GOLF_TOOL] });
   if (method === 'tools/call') {
-    if (!params || params.name !== TOOL.name) return fail(-32602, 'Unknown tool');
-    const data = search(params.arguments || {});
+    if (!params || !Object.prototype.hasOwnProperty.call(SEARCHES, params.name)) return fail(-32602, 'Unknown tool');
+    const data = SEARCHES[params.name].run(params.arguments || {});
     return ok({ content: [{ type: 'text', text: JSON.stringify(data) }] });
   }
   return fail(-32601, 'Method not found');
@@ -137,9 +158,10 @@ async function handler(req, res) {
     if (msg && msg.method === 'initialize') {
       const info = params.clientInfo || {};
       logged = await logUsage({ channel: 'mcp', client: [info.name, info.version].filter(Boolean).join(' ') || userAgent, event: 'connect' });
-    } else if (msg && msg.method === 'tools/call' && params.name === TOOL.name) {
+    } else if (msg && msg.method === 'tools/call' && Object.prototype.hasOwnProperty.call(SEARCHES, params.name)) {
       const args = params.arguments || {};
-      logged = await logUsage({ channel: 'mcp', client: userAgent, event: 'search', params: args, resultCount: search(args).totalMatched });
+      const { event, run } = SEARCHES[params.name];
+      logged = await logUsage({ channel: 'mcp', client: userAgent, event, params: args, resultCount: run(args).totalMatched });
     }
     if (logged !== null) res.setHeader('X-Usage-Logged', logged ? '1' : '0');
   }

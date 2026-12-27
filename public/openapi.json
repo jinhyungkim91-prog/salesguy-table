@@ -150,6 +150,86 @@
           }
         }
       }
+    },
+    "/api/golf": {
+      "get": {
+        "operationId": "searchGolfRestaurants",
+        "summary": "골프장 주변 식당 검색",
+        "description": "golf_course 또는 region 중 하나는 필요",
+        "parameters": [
+          {
+            "name": "golf_course",
+            "in": "query",
+            "required": false,
+            "description": "골프장 이름",
+            "schema": {
+              "type": "string",
+              "maxLength": 30
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "description": "골프장 지역",
+            "schema": {
+              "type": "string",
+              "maxLength": 30
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "description": "음식이나 식당명",
+            "schema": {
+              "type": "string",
+              "maxLength": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "검색 결과",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalMatched": {
+                      "type": "integer"
+                    },
+                    "matchedCourses": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "notice": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "조건 부족"
+          },
+          "429": {
+            "description": "호출 제한 초과"
+          }
+        }
+      }
     }
   }
 }

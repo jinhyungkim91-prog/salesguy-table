@@ -8,8 +8,10 @@
 ## 에이전트 연동
 - MCP 서버 (Streamable HTTP, 인증 없음, 읽기 전용): https://salesguy-table.vercel.app/api/mcp
 - 도구: search_business_restaurants (권역, 장르, 키워드, 전석룸, 콜키지 프리)
+- 도구: search_golf_restaurants (골프장 이름, 지역, 음식) - 라운딩 후 식사
 
 - HTTP API (GET, 인증 없음): https://salesguy-table.vercel.app/api/search?area=여의도&genre=일식
+- 골프장 주변 (GET): https://salesguy-table.vercel.app/api/golf?golf_course=베어크리크
 - API 설명 (OpenAPI): https://salesguy-table.vercel.app/openapi.json
 
 ## 참고
