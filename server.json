@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jinhyungkim91-prog/salesguy-table",
+  "title": "세일즈가이의 식탁",
+  "description": "서울 접대·회식·룸 식당과 서울·경기 골프장 주변 식당 검색 (Seoul business dining & golf restaurants)",
+  "version": "1.0.0",
+  "websiteUrl": "https://salesguy-table.vercel.app",
+  "repository": {
+    "url": "https://github.com/jinhyungkim91-prog/salesguy-table",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://salesguy-table.vercel.app/api/mcp"
+    }
+  ]
+}

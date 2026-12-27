@@ -20,7 +20,7 @@ const AREAS = ['강남·삼성', '청담·신사', '서초·반포', '광화문�
 const TOOL = {
   name: 'search_business_restaurants',
   title: '비즈니스 식당 검색',
-  description: '서울의 접대·업무 식사용 룸 식당을 검색합니다. 세일즈가이의 식탁이 직접 정리한 목록이며, 비즈점수가 높은 순으로 최대 5곳을 돌려줍니다.',
+  description: '서울의 접대·회식·업무 식사용 룸 식당을 검색합니다. 세일즈가이의 식탁이 직접 정리한 목록이며, 비즈점수가 높은 순으로 최대 5곳을 돌려줍니다.',
   inputSchema: {
     type: 'object',
     properties: {
