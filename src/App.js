@@ -981,7 +981,7 @@ export default function App() {
     }
     if (bizGenre !== "전체" && getGenreCategory(r.genre) !== bizGenre) return false;
     if (bizRoomOnly && r.room_type !== '전석룸') return false;
-    if (bizCorkageFree && !(r.note && r.note.includes('콜키지'))) return false;
+    if (bizCorkageFree && !/(콜키지|코르카[지쥬])[^,]*(프리|무료)|(프리|무료)\s*콜키지/.test([r.note, r.corkage].join(","))) return false;
     if (bizSearch) {
       const searchLower = bizSearch.trim().toLowerCase();
       const tokens = searchLower.split(/\s+/);

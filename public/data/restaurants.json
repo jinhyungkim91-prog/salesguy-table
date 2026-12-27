@@ -15610,5 +15610,27 @@
     "corkage": null,
     "mapQuery": null,
     "story": []
+  },
+  {
+    "id": 2042,
+    "name": "젠틀라운지",
+    "region": "마포",
+    "area": "마포·홍대",
+    "district": "용강",
+    "genre": "이자카야",
+    "emoji": "🍶",
+    "note": "마포역 1번 출구에서 244m, 성진빌딩 2층, 룸 3개(연결 시 16~22인), 콜키지 와인 병당 3만원·위스키 5만원(병수 제한 없음)",
+    "score": null,
+    "rating": null,
+    "room": "✅ 확인",
+    "room_type": "룸있음",
+    "award": null,
+    "corkage": "와인 병당 3만원, 위스키 병당 5만원, 병수 제한 없음",
+    "mapQuery": null,
+    "story": [],
+    "address": "서울 마포구 토정로 316 2층",
+    "phone": "0507-1379-1430",
+    "room_info": "룸1 4~6인, 룸2·3 각 6~8인, 3개 연결 시 16~22인 (점심 90분, 저녁 120분)",
+    "info_checked": "2026-12-27"
   }
 ]
