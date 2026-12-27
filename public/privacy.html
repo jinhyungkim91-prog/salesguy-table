@@ -142,6 +142,7 @@
       <ul>
         <li>찜한 식당 목록 저장 및 관리 (서비스 기능 제공)</li>
         <li>카카오맵 연동을 통한 위치 정보 조회 (식당 길찾기)</li>
+        <li>AI 에이전트·외부 프로그램용 검색(MCP·API) 이용 현황 파악, 서비스 개선 및 과도한 호출 방지</li>
       </ul>
     </section>
 
@@ -168,10 +169,18 @@
               <td>자동 수집<br>(카카오 SDK)</td>
               <td>지도 서비스 제공</td>
             </tr>
+            <tr>
+              <td>MCP·API 검색 기록<br><span style="font-size:11px;color:#7A6A5A">(호출 시각, 검색어·검색 조건, 결과 수, 호출 프로그램 정보)</span></td>
+              <td>호출 시 자동 수집</td>
+              <td>이용 현황 파악 및 서비스 개선</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <div class="highlight-box" style="margin-top:12px">
+        <p>📌 MCP·API 검색 기록에는 IP 주소를 저장하지 않습니다. IP 주소는 호출 횟수 제한을 위해 서버 메모리에서 일시적으로만 사용합니다. 검색어에는 이름·연락처 등 개인정보를 입력하지 마세요.</p>
+      </div>
+      <div class="highlight-box">
         <p>📌 서비스는 <strong style="color:#C8A96E">별도의 회원가입 없이</strong> 이용 가능하며, 이름·연락처·이메일 등 식별 가능한 개인정보를 수집하지 않습니다.</p>
       </div>
     </section>
@@ -182,13 +191,14 @@
       <ul>
         <li>찜 목록: 이용자가 직접 삭제하거나 브라우저 데이터를 초기화할 때까지 기기에 보관</li>
         <li>카카오 SDK 수집 정보: 카카오 개인정보처리방침에 따름</li>
+        <li>MCP·API 검색 기록: 수집일로부터 1년 보관 후 삭제 (새 호출을 기록할 때 자동 삭제)</li>
       </ul>
     </section>
 
     <!-- 4 -->
     <section>
       <h2><span>4</span>개인정보 처리 위탁</h2>
-      <p>서비스는 지도 기능 제공을 위해 아래 업체에 처리를 위탁합니다.</p>
+      <p>서비스는 지도 기능 제공과 서비스 운영을 위해 아래 업체에 처리를 위탁합니다.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -201,6 +211,14 @@
             <tr>
               <td>카카오(주)</td>
               <td>카카오맵 SDK를 통한 위치 정보 조회 및 지도 서비스 제공</td>
+            </tr>
+            <tr>
+              <td>Vercel Inc.</td>
+              <td>웹사이트·API 서버 호스팅</td>
+            </tr>
+            <tr>
+              <td>Neon</td>
+              <td>MCP·API 검색 기록 데이터베이스 보관</td>
             </tr>
           </tbody>
         </table>
@@ -247,7 +265,7 @@
 
     <footer>
       <p>시행일: 2026년 5월 15일</p>
-      <p style="margin-top:4px">최종 수정: 2026년 5월 31일</p>
+      <p style="margin-top:4px">최종 수정: 2026년 12월 27일</p>
       <p style="margin-top:12px">ⓒ 세일즈가이의 식탁</p>
     </footer>
   </div>
