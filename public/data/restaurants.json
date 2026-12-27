@@ -15632,5 +15632,28 @@
     "phone": "0507-1379-1430",
     "room_info": "룸1 4~6인, 룸2·3 각 6~8인, 3개 연결 시 16~22인 (점심 90분, 저녁 120분)",
     "info_checked": "2026-12-27"
+  },
+  {
+    "id": 2043,
+    "name": "르한스",
+    "region": "성북",
+    "area": "광화문·도심",
+    "district": "정릉",
+    "genre": "양식",
+    "emoji": "🍷",
+    "note": "재패니즈 프렌치 컨템포러리, VIP룸(2~8인)·한스룸(2~6인), 룸 최소 주문 40만원",
+    "score": null,
+    "rating": null,
+    "room": "✅ 확인",
+    "room_type": "룸있음",
+    "award": null,
+    "corkage": null,
+    "mapQuery": null,
+    "story": [],
+    "address": "서울 성북구 정릉로10길 127 1층",
+    "price_info": "점심 3~5만원, 저녁 7~9만원",
+    "room_info": "VIP룸 2~8인, 한스룸 2~6인 (최소 주문 40만원, 전화 예약)",
+    "info_checked": "2026-12-27",
+    "phone": "02-941-1142"
   }
 ]
