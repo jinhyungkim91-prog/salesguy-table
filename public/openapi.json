@@ -1,0 +1,155 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "세일즈가이의 식탁 식당 검색 API",
+    "version": "1.0.0",
+    "description": "서울의 접대·업무 식사용 룸 식당 검색. 비즈점수 순으로 최대 5곳. 인증 없음, IP당 분당 30회."
+  },
+  "servers": [
+    {
+      "url": "https://salesguy-table.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/search": {
+      "get": {
+        "operationId": "searchBusinessRestaurants",
+        "summary": "비즈니스 식당 검색",
+        "parameters": [
+          {
+            "name": "area",
+            "in": "query",
+            "required": false,
+            "description": "권역",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "강남·삼성",
+                "청담·신사",
+                "서초·반포",
+                "광화문·도심",
+                "여의도",
+                "마포·홍대",
+                "용산·이태원",
+                "잠실·성수",
+                "강서"
+              ]
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "description": "음식 종류",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "고기구이",
+                "한식",
+                "중식",
+                "일식",
+                "해산물",
+                "양식"
+              ]
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "description": "식당명, 동네, 역 이름 등",
+            "schema": {
+              "type": "string",
+              "maxLength": 30
+            }
+          },
+          {
+            "name": "private_room_only",
+            "in": "query",
+            "required": false,
+            "description": "전석 프라이빗 룸만",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "corkage_free",
+            "in": "query",
+            "required": false,
+            "description": "콜키지 무료 혜택만",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "검색 결과",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalMatched": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "area": {
+                            "type": "string"
+                          },
+                          "district": {
+                            "type": "string"
+                          },
+                          "genre": {
+                            "type": "string"
+                          },
+                          "room": {
+                            "type": "string"
+                          },
+                          "award": {
+                            "type": "string"
+                          },
+                          "corkage": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "catchTableUrl": {
+                            "type": "string"
+                          },
+                          "bizScore": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "notice": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 조건"
+          },
+          "429": {
+            "description": "호출 제한 초과"
+          }
+        }
+      }
+    }
+  }
+}

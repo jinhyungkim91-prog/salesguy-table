@@ -9,5 +9,8 @@
 - MCP 서버 (Streamable HTTP, 인증 없음, 읽기 전용): https://salesguy-table.vercel.app/api/mcp
 - 도구: search_business_restaurants (권역, 장르, 키워드, 전석룸, 콜키지 프리)
 
+- HTTP API (GET, 인증 없음): https://salesguy-table.vercel.app/api/search?area=여의도&genre=일식
+- API 설명 (OpenAPI): https://salesguy-table.vercel.app/openapi.json
+
 ## 참고
 - 룸·콜키지 조건은 바뀔 수 있으니 예약 전에 식당에 확인하세요.

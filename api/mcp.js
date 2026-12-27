@@ -1,5 +1,6 @@
 // Vercel 서버리스 함수: 비즈니스 식당 검색 MCP 서버 (Streamable HTTP, 상태 없음, 읽기 전용)
 const restaurants = require('../public/data/restaurants.json');
+const { rateLimited, logUsage } = require('../lib/usage.js');
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_RESULTS = 5;
@@ -102,13 +103,19 @@ function handleMessage(msg) {
 module.exports = handler;
 module.exports.GENRES = GENRES;
 module.exports.catchTableUrl = catchTableUrl;
+module.exports.search = search;
+module.exports.AREAS = AREAS;
 
-function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'MCP 클라이언트에서 POST로 호출하세요' });
+  if (rateLimited(req)) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: '호출이 너무 잦아요. 1분 뒤에 다시 시도해 주세요' });
+  }
 
   let body;
   try {
@@ -119,7 +126,24 @@ function handler(req, res) {
   if (Array.isArray(body) && (body.length === 0 || body.length > 10)) {
     return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid batch' } });
   }
-  const replies = (Array.isArray(body) ? body : [body]).map(handleMessage).filter(Boolean);
+  const messages = Array.isArray(body) ? body : [body];
+  const replies = messages.map(handleMessage).filter(Boolean);
+
+  // 연결(initialize)과 검색 호출만 기록
+  const userAgent = (req.headers || {})['user-agent'];
+  for (const msg of messages) {
+    const params = (msg && msg.params) || {};
+    let logged = null;
+    if (msg && msg.method === 'initialize') {
+      const info = params.clientInfo || {};
+      logged = await logUsage({ channel: 'mcp', client: [info.name, info.version].filter(Boolean).join(' ') || userAgent, event: 'connect' });
+    } else if (msg && msg.method === 'tools/call' && params.name === TOOL.name) {
+      const args = params.arguments || {};
+      logged = await logUsage({ channel: 'mcp', client: userAgent, event: 'search', params: args, resultCount: search(args).totalMatched });
+    }
+    if (logged !== null) res.setHeader('X-Usage-Logged', logged ? '1' : '0');
+  }
+
   if (replies.length === 0) return res.status(202).end();
   return res.status(200).json(Array.isArray(body) ? replies : replies[0]);
 }
