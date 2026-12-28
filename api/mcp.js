@@ -6,6 +6,8 @@ const { searchGolf } = require('../lib/golf.js');
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const MAX_RESULTS = 5;
 const APP_URL = 'https://salesguy-table.vercel.app';
+// 콜키지가 무료인 곳만 (유료 반입은 제외). src/App.js의 필터와 같은 기준
+const FREE_CORKAGE = /(콜키지|코르카[지쥬])[^,]*(프리|무료)|(프리|무료)\s*콜키지/;
 
 const GENRES = {
   '고기구이': ['고기구이', '고기', '한우', '갈비', '양갈비', '양고기', '양대창'],
@@ -67,7 +69,7 @@ function search(args = {}) {
     if (area && r.area !== area) return false;
     if (genre && !(GENRES[genre] || []).some(k => r.genre.includes(k))) return false;
     if (privateOnly && r.room_type !== '전석룸') return false;
-    if (corkageFree && !r.corkage) return false;
+    if (corkageFree && !FREE_CORKAGE.test([r.note, r.corkage].join(','))) return false;
     const text = [r.name, r.area, r.district, r.region, r.genre, r.note, ...(r.story || [])].join(' ').toLowerCase();
     return tokens.every(t => text.includes(t));
   });
