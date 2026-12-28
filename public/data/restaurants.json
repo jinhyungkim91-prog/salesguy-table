@@ -16,7 +16,10 @@
     "story": [
       "호텔",
       "뷰맛집"
-    ]
+    ],
+    "address": "서울 중구 동호로 249",
+    "phone": "02-2230-3367",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 4,
@@ -51,7 +54,9 @@
     "award": "블루리본2026",
     "story": [
       "오너셰프"
-    ]
+    ],
+    "address": "서울 성동구 마장로37길 57",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 7,
@@ -109,7 +114,7 @@
     "area": "청담·신사",
     "genre": "일식",
     "room": "✅ 확인",
-    "score": 89,
+    "score": 88,
     "rating": 4.7,
     "note": "압구정로데오역 3번 출구에서 558m, 팀당 콜키지 1병 무료 (와인, 샴페인, 사케)",
     "emoji": "🍣",
@@ -258,7 +263,10 @@
     "district": "청담",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 선릉로148길 48-12",
+    "phone": "02-515-7250",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 49,
@@ -345,7 +353,10 @@
     "district": "청담",
     "room_type": "룸있음",
     "award": "블루리본2026",
-    "story": []
+    "story": [],
+    "address": "서울 강남구 도산대로 457",
+    "phone": "02-518-0318",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 59,
@@ -362,7 +373,10 @@
     "mapQuery": "솔밤 논현",
     "room_type": "룸있음",
     "award": "미슐랭",
-    "story": []
+    "story": [],
+    "address": "서울 강남구 학동로 231",
+    "phone": "070-4405-7788",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 60,
@@ -379,7 +393,10 @@
     "district": "원서",
     "room_type": "룸있음",
     "award": "블루리본2026",
-    "story": []
+    "story": [],
+    "address": "서울 종로구 율곡로 83",
+    "phone": "02-591-2672",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 64,
@@ -397,7 +414,10 @@
     "award": "블루리본2026",
     "story": [
       "호텔"
-    ]
+    ],
+    "address": "서울 중구 을지로 30",
+    "phone": "02-317-7101",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 66,
@@ -488,7 +508,10 @@
     "award": "블루리본2026",
     "story": [
       "호텔"
-    ]
+    ],
+    "address": "서울 중구 소공로 106",
+    "phone": "02-317-0373",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 90,
@@ -573,7 +596,9 @@
       "호텔"
     ],
     "room_info": "단독 룸 6~32명",
-    "info_checked": "2026-12-27"
+    "info_checked": "2026-12-27",
+    "address": "서울 강서구 방화대로 94",
+    "phone": "02-2660-9020"
   },
   {
     "id": 118,
@@ -589,7 +614,10 @@
     "district": "여의도",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 여의대로 108",
+    "phone": "02-3277-0651",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 122,
@@ -655,7 +683,10 @@
     "district": "장충",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 장충단로 60",
+    "phone": "02-2250-8170",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 134,
@@ -671,7 +702,10 @@
     "district": "청담",
     "room_type": "룸있음",
     "award": "미슐랭",
-    "story": []
+    "story": [],
+    "address": "서울 강남구 학동로55길 12-12",
+    "phone": "010-2948-4171",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 135,
@@ -703,7 +737,10 @@
     "district": "소공",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 소공로 106",
+    "phone": "02-317-0366",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 138,
@@ -800,7 +837,10 @@
     "district": "도화",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 마포구 마포대로 67",
+    "phone": "02-6951-3998",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 161,
@@ -928,7 +968,10 @@
     "district": "수서",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 광평로 205",
+    "phone": "02-445-2115",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 212,
@@ -945,7 +988,10 @@
     "district": "소공",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 을지로 30",
+    "phone": "02-317-7061",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 217,
@@ -961,7 +1007,10 @@
     "district": "서교",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 마포구 양화로 45",
+    "phone": "02-326-5544",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 221,
@@ -978,7 +1027,10 @@
     "mapQuery": "비채나 롯데타워",
     "room_type": "룸있음",
     "award": "미슐랭",
-    "story": []
+    "story": [],
+    "address": "서울 송파구 올림픽로 300",
+    "phone": "02-3213-1261",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 227,
@@ -1010,7 +1062,10 @@
     "district": "삼성",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 봉은사로 418",
+    "phone": "02-558-4900",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 235,
@@ -1047,7 +1102,10 @@
     "story": [
       "역사공간",
       "단독건물"
-    ]
+    ],
+    "address": "서울 강남구 언주로 835",
+    "phone": "02-548-3030",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 244,
@@ -1098,7 +1156,10 @@
     "district": "역삼",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 도곡로3길 27",
+    "phone": "070-8866-9394",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 271,
@@ -1114,7 +1175,10 @@
     "district": "신문로",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 새문안로2길 10",
+    "phone": "0507-1387-0731",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 278,
@@ -1148,7 +1212,10 @@
     "award": "블루리본2026",
     "story": [
       "호텔"
-    ]
+    ],
+    "address": "서울 중구 동호로 249",
+    "phone": "02-2230-3369",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 306,
@@ -1196,7 +1263,10 @@
     "district": "청진",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 종로5길 7",
+    "phone": "02-6226-8191",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 327,
@@ -1212,7 +1282,10 @@
     "district": "역삼",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 논현로94길 25-3",
+    "phone": "02-564-8551",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 330,
@@ -1229,7 +1302,10 @@
     "mapQuery": "운산 한정식",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 여의공원로 101",
+    "phone": "02-780-6333",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 334,
@@ -1245,7 +1321,10 @@
     "district": "여의도",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 국제금융로2길 24",
+    "phone": "02-784-1020",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 338,
@@ -1326,7 +1405,10 @@
     "district": "한강로",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 용산구 한강대로21나길 40",
+    "phone": "02-710-7777",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 377,
@@ -1392,7 +1474,10 @@
     "district": "여의도",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 국제금융로 10",
+    "phone": "02-6137-3050",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 393,
@@ -1441,7 +1526,10 @@
     "mapQuery": "대방골 여의도 한정삭",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 국회대로 800",
+    "phone": "02-783-4999",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 413,
@@ -1473,7 +1561,10 @@
     "district": "신사",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 압구정로38길 14",
+    "phone": "02-732-3735",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 419,
@@ -1508,7 +1599,10 @@
     "district": "청담",
     "room_type": "룸있음",
     "award": "블루리본2026",
-    "story": []
+    "story": [],
+    "address": "서울 강남구 선릉로158길 13-7",
+    "phone": "02-541-1550",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 425,
@@ -1525,7 +1619,9 @@
     "mapQuery": "알레즈 한남",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 용산구 독서당로 89",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 426,
@@ -1550,7 +1646,7 @@
     "area": "광화문·도심",
     "genre": "한정식",
     "room": "✅ 확인",
-    "score": 92,
+    "score": 80,
     "rating": 4.3,
     "note": "한우떡갈비구이, 보리굴비, 장아찌보쌈",
     "emoji": "🏮",
@@ -1558,7 +1654,8 @@
     "district": "삼청",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "scoreOverride": 80
   },
   {
     "id": 435,
@@ -1590,7 +1687,10 @@
     "district": "청운",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 자하문로 125",
+    "phone": "02-2269-5834",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 447,
@@ -1606,7 +1706,10 @@
     "district": "재동",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 북촌로2길 5-4",
+    "phone": "02-747-1316",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 458,
@@ -1623,7 +1726,10 @@
     "mapQuery": "영의정 한정식 여의도",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 국제금융로 72",
+    "phone": "02-761-0236",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 485,
@@ -1697,7 +1803,7 @@
     "area": "청담·신사",
     "genre": "프랑스",
     "room": "✅ 확인",
-    "score": 94,
+    "score": 95,
     "rating": 4.7,
     "note": "압구정로데오역 3번 출구에서 423m",
     "emoji": "🥂",
@@ -1768,7 +1874,10 @@
     "district": "상암",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 마포구 월드컵북로 361",
+    "phone": "02-303-1100",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 570,
@@ -1784,7 +1893,10 @@
     "district": "방배",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 방배천로2길 15",
+    "phone": "0507-1348-4000",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 588,
@@ -1946,7 +2058,10 @@
     "district": "무교",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 청계천로 8",
+    "phone": "0507-1369-2959",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 699,
@@ -1998,7 +2113,10 @@
     "story": [
       "호텔",
       "뷰맛집"
-    ]
+    ],
+    "address": "서울 중구 동호로 249",
+    "phone": "02-2230-3356",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 726,
@@ -2064,7 +2182,10 @@
     "award": "블루리본2026",
     "story": [
       "호텔"
-    ]
+    ],
+    "address": "서울 중구 동호로 249",
+    "phone": "02-2230-3366",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 759,
@@ -2325,7 +2446,10 @@
     "district": "청담",
     "room_type": "룸있음",
     "award": "미슐랭",
-    "story": []
+    "story": [],
+    "address": "서울 강남구 도산대로67길 30",
+    "phone": "02-546-9621",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 877,
@@ -2376,7 +2500,10 @@
     "story": [
       "호텔",
       "뷰맛집"
-    ]
+    ],
+    "address": "서울 종로구 새문안로 97",
+    "phone": "02-6388-5500",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 894,
@@ -2472,7 +2599,10 @@
     "district": "역삼",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 강남대로98길 16",
+    "phone": "02-508-4665",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 925,
@@ -2602,7 +2732,10 @@
     "district": "잠원",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 강남대로107길 6",
+    "phone": "02-2643-6700",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 954,
@@ -2732,7 +2865,9 @@
     "mapQuery": "미 피아체 청담",
     "room_type": "룸있음",
     "award": "블루리본2026",
-    "story": []
+    "story": [],
+    "address": "서울 강남구 도산대로70길 34",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 989,
@@ -3071,7 +3206,10 @@
     "district": "서초",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 서초중앙로5길 10-8",
+    "phone": "02-585-4997",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1106,
@@ -3122,7 +3260,10 @@
     "district": "대치",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 삼성로85길 33",
+    "phone": "02-567-8200",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1117,
@@ -3203,7 +3344,10 @@
     "room_type": "전석룸",
     "award": null,
     "story": [],
-    "mapQuery": "경복궁 블랙 잠원점"
+    "mapQuery": "경복궁 블랙 잠원점",
+    "address": "서울 서초구 신반포로33길 27",
+    "phone": "02-3482-6611",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1123,
@@ -3493,7 +3637,10 @@
     "district": "내자",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 사직로 108-1",
+    "phone": "02-732-1220",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1147,
@@ -3526,7 +3673,10 @@
     "district": "서린",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 종로 14",
+    "phone": "02-722-9462",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1150,
@@ -3543,7 +3693,10 @@
     "mapQuery": "다원 여의도 한식",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 국회대로 780",
+    "phone": "02-780-0852",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1151,
@@ -3560,7 +3713,10 @@
     "district": "내자",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 사직로12길 29",
+    "phone": "02-732-2222",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1152,
@@ -3577,7 +3733,10 @@
     "district": "내자",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 사직로12길 28",
+    "phone": "02-730-3635",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1153,
@@ -3737,7 +3896,10 @@
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 종로1길 50",
+    "phone": "02-722-7557",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1168,
@@ -4069,7 +4231,7 @@
     "area": "잠실·성수",
     "genre": "대게",
     "emoji": "🦐",
-    "score": 88,
+    "score": 87,
     "rating": "4.2",
     "district": "방이",
     "room": "✅ 확인",
@@ -4109,23 +4271,27 @@
     "district": "서초",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 서초대로74길 23",
+    "phone": "02-521-3593",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1207,
     "name": "가시리 역삼2호점",
     "region": "강남",
     "area": "강남·삼성",
-    "genre": "한정식",
+    "genre": "한식",
     "note": "강남역 4번 출구에서 421m, 남도음식 전문",
     "emoji": "🏮",
-    "score": 92,
+    "score": 80,
     "rating": 4.4,
     "district": "역삼",
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "scoreOverride": 80
   },
   {
     "id": 1209,
@@ -4841,7 +5007,7 @@
     "region": "강서",
     "area": "강서",
     "genre": "한정식",
-    "score": 92,
+    "score": 80,
     "rating": 4.4,
     "note": "발산역 4번 출구에서 261m",
     "emoji": "🏮",
@@ -4849,7 +5015,10 @@
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강서구 강서로54길 42",
+    "info_checked": "2026-12-28",
+    "scoreOverride": 80
   },
   {
     "id": 1287,
@@ -5234,7 +5403,10 @@
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강서구 마곡중앙로 143",
+    "phone": "02-2261-6750",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1311,
@@ -5346,7 +5518,10 @@
     "district": "방이",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 송파구 위례성대로12길 8",
+    "phone": "02-429-6999",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1318,
@@ -5846,7 +6021,10 @@
     "district": "청담",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 선릉로152길 16",
+    "phone": "010-2071-7829",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1358,
@@ -6089,7 +6267,10 @@
     "district": "북창",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 세종대로14길 22-5",
+    "phone": "02-775-0038",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1384,
@@ -6113,7 +6294,7 @@
     "area": "강남·삼성",
     "genre": "중식",
     "emoji": "🥢",
-    "score": 83,
+    "score": 84,
     "district": "도곡",
     "room": "✅ 확인",
     "note": "재능교육빌딩 1층",
@@ -6391,7 +6572,10 @@
     "mapQuery": "아리연 남대문",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 세종대로12길 12",
+    "phone": "02-757-1994",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1411,
@@ -6877,7 +7061,10 @@
     "note": "선릉역 1번 출구에서 469m, 노벨빌딩 지하 1층, 전석 프라이빗 룸",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 테헤란로78길 16",
+    "phone": "02-6011-0002",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1451,
@@ -7098,12 +7285,13 @@
     "genre": "한정식",
     "note": "발산역 5번 출구에서 161m, 신우빌딩 2층",
     "emoji": "🏮",
-    "score": 92,
+    "score": 80,
     "district": "발산",
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "scoreOverride": 80
   },
   {
     "id": 1467,
@@ -7118,7 +7306,10 @@
     "note": "역삼 센터필드 East동 1층 해우리",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 테헤란로 231",
+    "phone": "02-6985-7228",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1468,
@@ -7133,7 +7324,10 @@
     "note": "선릉역 10번 출구에서 220m, L7 HOTELS 강남타워 지하1층",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강남구 테헤란로 415",
+    "phone": "02-539-4997",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1470,
@@ -7178,7 +7372,10 @@
     "note": "여의도역 3번 출구에서 244m, 여의도 파이낸스센터 지하 1층",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 국제금융로2길 32",
+    "phone": "02-784-4997",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1476,
@@ -7375,7 +7572,10 @@
     "room": "✅ 확인",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 삼일대로 299",
+    "phone": "02-3789-5130",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1491,
@@ -7523,12 +7723,13 @@
     "genre": "한정식",
     "note": "서울역 4번 출구에서 167m, 그랜드센트럴 지하3층",
     "emoji": "🏮",
-    "score": 92,
+    "score": 80,
     "room": "✅ 확인",
     "district": "남대문로",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "scoreOverride": 80
   },
   {
     "id": 1503,
@@ -7816,12 +8017,13 @@
     "genre": "한정식",
     "note": "발산역 5번 출구에서 84m",
     "emoji": "🏮",
-    "score": 92,
+    "score": 80,
     "district": "발산",
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "scoreOverride": 80
   },
   {
     "id": 1525,
@@ -8230,7 +8432,10 @@
     "note": "마포역 3번 출구에서 299m",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 마포구 매봉산로 80",
+    "phone": "02-2649-5522",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1555,
@@ -8306,7 +8511,10 @@
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 법원로3길 6-9",
+    "phone": "02-599-5288",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1562,
@@ -8457,7 +8665,10 @@
     "room": "✅ 확인",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 새문안로2길 10",
+    "phone": "02-732-0809",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1576,
@@ -8481,7 +8692,7 @@
     "region": "강남",
     "area": "강남·삼성",
     "genre": "한식",
-    "score": 89,
+    "score": 90,
     "note": "도곡역 4번 출구에서 245m, 군인공제회관 지하",
     "emoji": "🏮",
     "district": "도곡",
@@ -8723,7 +8934,7 @@
     "region": "서초",
     "area": "서초·반포",
     "genre": "중식당",
-    "score": 82,
+    "score": 83,
     "note": "양재역 1번 출구에서 223m",
     "emoji": "🥢",
     "district": "양재",
@@ -8914,7 +9125,10 @@
     "room": "✅ 확인",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 중구 을지로5길 26",
+    "phone": "02-6030-8960",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1609,
@@ -9331,7 +9545,10 @@
     "district": "연희",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서대문구 연희로25길 31-3",
+    "phone": "02-307-9979",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1641,
@@ -9346,7 +9563,10 @@
     "district": "팔판",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 종로구 팔판길 29",
+    "phone": "010-2257-1048",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1642,
@@ -9709,7 +9929,10 @@
     "note": "천호역 6번 출구에서 466m",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 강동구 천호대로 1050",
+    "phone": "02-412-4997",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1477,
@@ -10618,7 +10841,10 @@
     "award": null,
     "story": [
       "호텔"
-    ]
+    ],
+    "address": "서울 강남구 봉은사로 524",
+    "phone": "02-569-9992",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1734,
@@ -10666,7 +10892,10 @@
     "story": [
       "호텔",
       "뷰맛집"
-    ]
+    ],
+    "address": "서울 강남구 테헤란로 521",
+    "phone": "02-559-7620",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1737,
@@ -11014,7 +11243,10 @@
     "mapQuery": "여의도 요정 한식",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 영등포구 여의대로 70",
+    "phone": "0502-5553-6857",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1760,
@@ -11077,7 +11309,10 @@
     "district": "방배",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 방배천로2길 7",
+    "phone": "0507-1386-5800",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1764,
@@ -11107,7 +11342,10 @@
     "district": "서초",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 서초대로74길 29",
+    "phone": "02-3473-8181",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1766,
@@ -11288,7 +11526,10 @@
     "district": "교대",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 법원로2길 15",
+    "phone": "02-591-7892",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1778,
@@ -11538,13 +11779,14 @@
     "area": "서초·반포",
     "genre": "한정식",
     "room": "✅ 확인",
-    "score": 92,
+    "score": 80,
     "note": "신논현역 9번 출구에서 105m",
     "emoji": "🎎",
     "district": "서초",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "scoreOverride": 80
   },
   {
     "id": 1795,
@@ -11960,7 +12202,7 @@
     "area": "서초·반포",
     "genre": "복어요리",
     "room": "✅ 확인",
-    "score": 81,
+    "score": 82,
     "note": "강남역 6번 출구에서 150m, 서초타운트라팰리스 2층",
     "emoji": "🐡",
     "district": "서초",
@@ -12011,7 +12253,10 @@
     "district": "서초",
     "room_type": "전석룸",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 서초대로40길 41",
+    "phone": "02-521-6032",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1827,
@@ -12026,7 +12271,10 @@
     "district": "서초",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 서운로 11",
+    "phone": "010-5341-0986",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1828,
@@ -12035,13 +12283,16 @@
     "area": "서초·반포",
     "genre": "한정식",
     "room": "✅ 확인",
-    "score": 92,
+    "score": 80,
     "note": "양재시민의숲역 2번 출구에서 252m, 양재근린공원 매헌초등학교 정문 앞",
     "emoji": "🎎",
     "district": "양재",
     "room_type": "룸있음",
     "award": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 언남길 15-6",
+    "info_checked": "2026-12-28",
+    "scoreOverride": 80
   },
   {
     "id": 1829,
@@ -12126,7 +12377,7 @@
     "genre": "일식",
     "district": "논현",
     "room": "",
-    "score": 81,
+    "score": 82,
     "note": "신논현역 3번 출구에서 277m",
     "emoji": "🍣",
     "room_type": "룸있음",
@@ -12531,7 +12782,10 @@
     "room_type": "룸있음",
     "award": null,
     "story": [],
-    "mapQuery": "정이담 성수"
+    "mapQuery": "정이담 성수",
+    "address": "서울 성동구 왕십리로 83-21",
+    "phone": "02-6233-7630",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 1861,
@@ -13385,7 +13639,7 @@
     "region": "영등포",
     "area": "여의도",
     "genre": "한식",
-    "score": 91,
+    "score": 92,
     "rating": null,
     "note": "샛강역 2번 출구에서 295m, 전석 프라이빗룸",
     "emoji": "🏮",
@@ -13633,7 +13887,7 @@
   },
   {
     "id": 1930,
-    "score": 80,
+    "score": 81,
     "rating": null,
     "room": "✅ 확인",
     "award": null,
@@ -13795,7 +14049,7 @@
   },
   {
     "id": 1940,
-    "score": 80,
+    "score": 81,
     "rating": null,
     "room": "✅ 확인",
     "award": null,
@@ -13849,7 +14103,7 @@
   },
   {
     "id": 1943,
-    "score": 90,
+    "score": 91,
     "rating": null,
     "room": "✅ 확인",
     "award": null,
@@ -13867,7 +14121,7 @@
   },
   {
     "id": 1944,
-    "score": 90,
+    "score": 91,
     "rating": null,
     "room": "✅ 확인",
     "award": null,
@@ -14425,7 +14679,7 @@
   },
   {
     "id": 1976,
-    "score": 79,
+    "score": 80,
     "rating": null,
     "room": "✅ 확인",
     "award": null,
@@ -14551,7 +14805,7 @@
   },
   {
     "id": 1983,
-    "score": 91,
+    "score": 92,
     "rating": null,
     "room": "✅ 확인",
     "award": null,
@@ -14925,7 +15179,10 @@
     "award": "미슐랭",
     "corkage": null,
     "mapQuery": null,
-    "story": []
+    "story": [],
+    "address": "서울 서초구 반포대로39길 36-1",
+    "phone": "02-568-7775",
+    "info_checked": "2026-12-28"
   },
   {
     "id": 2004,
@@ -15422,7 +15679,7 @@
     "genre": "중식",
     "emoji": "🥢",
     "note": "잠실역 3번 출구에서 52m",
-    "score": 78,
+    "score": 79,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15494,7 +15751,7 @@
     "genre": "중식",
     "emoji": "🥢",
     "note": "마곡역 1번 출구에서 346m, VL르웨스트 B동",
-    "score": 78,
+    "score": 79,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15548,7 +15805,7 @@
     "genre": "냉면",
     "emoji": "🍽️",
     "note": "교대역 10번 출구에서 153m, 부림빌딩 1층",
-    "score": 77,
+    "score": 78,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15566,7 +15823,7 @@
     "genre": "냉면",
     "emoji": "🍽️",
     "note": "여의도역 1번 출구에서 51m, TP타워 지하1층",
-    "score": 77,
+    "score": 78,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15602,7 +15859,7 @@
     "genre": "중식",
     "emoji": "🥢",
     "note": "역삼역 7번 출구에서 164m",
-    "score": 76,
+    "score": 77,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15620,7 +15877,7 @@
     "genre": "이자카야",
     "emoji": "🍶",
     "note": "마포역 1번 출구에서 244m, 성진빌딩 2층, 룸 3개(연결 시 16~22인), 콜키지 와인 병당 3만원·위스키 5만원(병수 제한 없음)",
-    "score": null,
+    "score": 77,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15642,7 +15899,7 @@
     "genre": "양식",
     "emoji": "🍷",
     "note": "재패니즈 프렌치 컨템포러리, VIP룸(2~8인)·한스룸(2~6인), 룸 최소 주문 40만원",
-    "score": null,
+    "score": 90,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15665,7 +15922,7 @@
     "genre": "한식",
     "emoji": "🏮",
     "note": "을지로입구역에서 220m, 호텔28 6층, 흑백요리사2, 룸 3개(4~16인), 콜키지 와인만 가능(병당 5만원)",
-    "score": null,
+    "score": 89,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15688,7 +15945,7 @@
     "genre": "한식",
     "emoji": "🏮",
     "note": "문정역 4번 출구에서 22m, SK V1 B동 219·220호, 평양냉면·불고기전골, 룸 예약(5~40명), 주차 가능",
-    "score": null,
+    "score": 89,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",
@@ -15710,7 +15967,7 @@
     "genre": "양고기",
     "emoji": "🥩",
     "note": "발산역 9번 출구에서 200m, 룸 2~20명, 콜키지 병당 3만원(병수 제한 없음), 지하주차 4시간 무료",
-    "score": null,
+    "score": 76,
     "rating": null,
     "room": "✅ 확인",
     "room_type": "룸있음",

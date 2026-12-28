@@ -698,7 +698,7 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/data/restaurants.json?v=20261227').then(r => r.json()),
+      fetch('/data/restaurants.json?v=20261228').then(r => r.json()),
       fetch('/data/lunch.json?v=20260515h').then(r => r.json()),
       fetch('/data/golf.json?v=20261227').then(r => r.json()),
     ]).then(([rest, lunch, golf]) => {

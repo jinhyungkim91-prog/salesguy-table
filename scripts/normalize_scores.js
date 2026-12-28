@@ -65,6 +65,9 @@ const updated = data.map(r => {
   return r;
 });
 
+// 수동 조정: scoreOverride 값이 있으면 정규화 결과 대신 사용
+updated.forEach(r => { if (typeof r.scoreOverride === 'number') r.score = r.scoreOverride; });
+
 fs.writeFileSync(DATA_PATH, JSON.stringify(updated, null, 2), 'utf8');
 
 // 결과 출력
