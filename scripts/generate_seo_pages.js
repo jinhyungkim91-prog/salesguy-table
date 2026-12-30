@@ -22,6 +22,26 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const inGenre = (r, genre) => GENRES[genre].some(k => r.genre.includes(k));
 const byScore = list => [...list].sort((a, b) => (b.score || 0) - (a.score || 0));
 
+// 확인된 연락처만 한 줄로 (주소 · 전화 · 확인일)
+function contactLine(r) {
+  const parts = [
+    r.address && `주소: ${esc(r.address)}`,
+    r.phone && `전화: <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>`,
+  ].filter(Boolean);
+  if (!parts.length) return '';
+  return `${parts.join(' · ')}${r.info_checked ? ` <small>(${esc(r.info_checked)} 확인)</small>` : ''}<br>\n`;
+}
+
+// 값이 없는 항목은 JSON.stringify에서 빠진다
+const restaurantLd = r => ({
+  '@type': 'Restaurant',
+  name: r.name,
+  description: r.summary || undefined,
+  servesCuisine: r.genre,
+  telephone: r.phone || undefined,
+  address: r.address ? { '@type': 'PostalAddress', streetAddress: r.address, addressCountry: 'KR' } : undefined,
+});
+
 function layout({ url, title, description, body, jsonLd }) {
   return `<!doctype html>
 <html lang="ko">
@@ -73,9 +93,9 @@ for (const page of pages) {
 <p>비즈니스 식사·상견례에 쓸 만한 ${esc(page.area)} 지역의 룸 식당을 비즈점수 순으로 정리했어요.</p>
 <ol>
 ${list.map(r => `<li><h2>${esc(r.name)}</h2>
-${esc([r.district, r.genre, r.room_type, `비즈점수 ${r.score}점`, r.award].filter(Boolean).join(' · '))}<br>
+${r.summary ? `<strong>${esc(r.summary)}</strong><br>\n` : ''}${esc([r.district, r.genre, r.room_type, `비즈점수 ${r.score}점`, r.award].filter(Boolean).join(' · '))}<br>
 ${esc(r.note)}${r.corkage ? `<br>콜키지: ${esc(r.corkage)}` : ''}<br>
-<a href="${esc(catchTableUrl(r))}" rel="nofollow">캐치테이블에서 보기</a></li>`).join('\n')}
+${contactLine(r)}<a href="${esc(catchTableUrl(r))}" rel="nofollow">캐치테이블에서 보기</a></li>`).join('\n')}
 </ol>
 <p>${related.map(p => `<a href="/dining/${p.slug}/">${esc(p.label)}</a>`).join(' · ')}</p>`;
   write(`dining/${page.slug}/index.html`, layout({
@@ -85,7 +105,7 @@ ${esc(r.note)}${r.corkage ? `<br>콜키지: ${esc(r.corkage)}` : ''}<br>
     body,
     jsonLd: {
       '@context': 'https://schema.org', '@type': 'ItemList', name: page.label, numberOfItems: list.length,
-      itemListElement: list.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name })),
+      itemListElement: list.map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: restaurantLd(r) })),
     },
   }));
 }
