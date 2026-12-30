@@ -57,7 +57,7 @@
             "name": "keyword",
             "in": "query",
             "required": false,
-            "description": "식당명, 동네, 역 이름 등",
+            "description": "식당명, 동네, 역 이름, 용도 등 (예: 회식)",
             "schema": {
               "type": "string",
               "maxLength": 30
@@ -118,6 +118,10 @@
                           },
                           "corkage": {
                             "type": "string"
+                          },
+                          "summary": {
+                            "type": "string",
+                            "description": "어떤 자리에 맞는지 한 줄 소개. 없는 식당도 있음"
                           },
                           "note": {
                             "type": "string"

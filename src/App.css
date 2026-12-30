@@ -296,6 +296,13 @@ body {
   line-height: 1;
 }
 .rest-score-label { font-size: 8px; color: var(--muted); margin-top: 1px; }
+.rest-summary {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
 .rest-note {
   font-size: 10px;
   color: var(--muted);
@@ -390,6 +397,15 @@ body {
 .score-hi { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 18px; }
 
 .modal-room { margin-bottom: 10px; }
+.modal-summary {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
 .modal-note {
   font-size: 12px;
   color: var(--muted);

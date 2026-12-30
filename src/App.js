@@ -332,6 +332,7 @@ function RestaurantCard({ r, onClick, highlight, onScoreInfo }) {
           </div>
         </div>
       </div>
+      {r.summary && <div className="rest-summary">{highlightText(r.summary, hl)}</div>}
       <div className="rest-note">{highlightText(r.note, hl)}</div>
       <div className="rest-tags">
         <span className="tag tag-rating">★ {r.rating}</span>
@@ -597,6 +598,7 @@ function DetailModal({ r, type, onClose }) {
             <div className="modal-val score-hi">{type==="biz"?r.score+"점":type==="golf"?"🚗 "+r.distance:r.price}</div>
           </div>
         </div>
+        {type==="biz" && r.summary && <div className="modal-summary">{r.summary}</div>}
         {type==="biz" && r.info_checked && (
           <div className="modal-note">
             {r.price_info && <div>💰 {r.price_info}</div>}
@@ -698,7 +700,7 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([
-      fetch('/data/restaurants.json?v=20261228').then(r => r.json()),
+      fetch('/data/restaurants.json?v=20261230').then(r => r.json()),
       fetch('/data/lunch.json?v=20260515h').then(r => r.json()),
       fetch('/data/golf.json?v=20261227').then(r => r.json()),
     ]).then(([rest, lunch, golf]) => {
@@ -1009,7 +1011,7 @@ export default function App() {
     if (bizSearch) {
       const searchLower = bizSearch.trim().toLowerCase();
       const tokens = searchLower.split(/\s+/);
-      const fields = [r.name, r.area, r.genre, r.district||'', r.region||'', r.note||''];
+      const fields = [r.name, r.area, r.genre, r.district||'', r.region||'', r.note||'', r.summary||''];
       const fullText = fields.join(' ').toLowerCase();
       const normalMatch = tokens.every(t => fullText.includes(t));
       // 공백 제거 후 비교 (예: "더라운드" → "더 라운드" 매칭)

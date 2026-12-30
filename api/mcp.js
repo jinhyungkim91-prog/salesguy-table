@@ -28,7 +28,7 @@ const TOOL = {
     properties: {
       area: { type: 'string', enum: AREAS, description: '권역' },
       genre: { type: 'string', enum: Object.keys(GENRES), description: '음식 종류' },
-      keyword: { type: 'string', maxLength: 30, description: '식당명, 동네, 역 이름 등 (예: 역삼, 선릉역, 한옥)' },
+      keyword: { type: 'string', maxLength: 30, description: '식당명, 동네, 역 이름, 용도 등 (예: 역삼, 선릉역, 한옥, 회식)' },
       private_room_only: { type: 'boolean', description: '전석 프라이빗 룸만' },
       corkage_free: { type: 'boolean', description: '콜키지 무료 혜택이 있는 곳만' },
     },
@@ -70,7 +70,7 @@ function search(args = {}) {
     if (genre && !(GENRES[genre] || []).some(k => r.genre.includes(k))) return false;
     if (privateOnly && r.room_type !== '전석룸') return false;
     if (corkageFree && !FREE_CORKAGE.test([r.note, r.corkage].join(','))) return false;
-    const text = [r.name, r.area, r.district, r.region, r.genre, r.note, ...(r.story || [])].join(' ').toLowerCase();
+    const text = [r.name, r.area, r.district, r.region, r.genre, r.note, r.summary, ...(r.story || [])].join(' ').toLowerCase();
     return tokens.every(t => text.includes(t));
   });
   const results = matched
@@ -83,6 +83,7 @@ function search(args = {}) {
       genre: r.genre,
       room: r.room_type,
       bizScore: r.score,
+      summary: r.summary,
       award: r.award || undefined,
       corkage: r.corkage || undefined,
       note: r.note,
